@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QA Test Runner — mPower CIS</title>
+<style>
+:root {
+  --bg:        #0f1117;
+  --surface:   #1a1d27;
+  --surface2:  #222636;
+  --border:    #2e3248;
+  --text:      #e2e8f0;
+  --subtext:   #8892a4;
+  --green:     #22c55e;
+  --green-dim: #15803d;
+  --red:       #ef4444;
+  --red-dim:   #b91c1c;
+  --blue:      #3b82f6;
+  --orange:    #f59e0b;
+  --purple:    #a78bfa;
+  --cyan:      #22d3ee;
+  --stage:     #3b82f6;
+  --dev:       #f59e0b;
+  --prod:      #ef4444;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,monospace;font-size:14px;min-height:100vh}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── Header ── */
+header{
+  background:linear-gradient(135deg,#0f1117 0%,#1a1d27 100%);
+  border-bottom:1px solid var(--border);
+  padding:16px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{font-size:26px}
+.logo-text h1{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-.3px}
+.logo-text p{font-size:11px;color:var(--subtext);margin-top:1px}
+.header-right{display:flex;align-items:center;gap:16px}
+.env-badge{
+  padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;
+}
+.env-stage{background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.3)}
+.env-dev  {background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.3)}
+.env-prod {background:rgba(239,68,68,.15); color:#f87171;border:1px solid rgba(239,68,68,.3)}
+#liveClock{font-size:12px;color:var(--subtext);font-family:monospace}
+.dot-live{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;margin-right:6px}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.2)}}
+
+/* ── Layout ── */
+.container{max-width:1280px;margin:0 auto;padding:24px 28px}
+
+/* ── Stats row ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:20px;position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.stat-card.green::before{background:linear-gradient(90deg,var(--green),#4ade80)}
+.stat-card.blue ::before{background:linear-gradient(90deg,var(--blue),#60a5fa)}
+.stat-card.orange::before{background:linear-gradient(90deg,var(--orange),#fbbf24)}
+.stat-card.purple::before{background:linear-gradient(90deg,var(--purple),#c4b5fd)}
+.stat-card .val{font-size:32px;font-weight:800;line-height:1;margin-bottom:4px}
+.stat-card.green .val{color:var(--green)}
+.stat-card.blue  .val{color:var(--blue)}
+.stat-card.orange .val{color:var(--orange)}
+.stat-card.purple .val{color:var(--purple)}
+.stat-card .lbl{font-size:11px;color:var(--subtext);text-transform:uppercase;letter-spacing:.06em}
+.stat-card .sub{font-size:11px;color:var(--subtext);margin-top:4px}
+
+/* ── Panels ── */
+.panels{display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start}
+
+/* ── Config Panel ── */
+.config-panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;
+}
+.panel-title{
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--subtext);margin-bottom:20px;display:flex;align-items:center;gap-8px;
+}
+.panel-title span{margin-right:8px}
+
+.form-group{margin-bottom:18px}
+label.field-label{
+  display:block;font-size:12px;font-weight:600;color:var(--subtext);
+  text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;
+}
+select,input{
+  width:100%;padding:10px 14px;background:var(--surface2);
+  border:1px solid var(--border);border-radius:8px;
+  color:var(--text);font-size:13px;outline:none;
+  transition:border-color .2s;cursor:pointer;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238892a4' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:calc(100% - 12px) center;
+  padding-right:32px;
+}
+select:focus,input:focus{border-color:var(--blue)}
+select:hover{border-color:#4e5675}
+
+.module-info{
+  margin-top:8px;padding:10px 12px;background:var(--bg);
+  border-radius:8px;border:1px solid var(--border);
+  font-size:11px;color:var(--subtext);line-height:1.5;
+  min-height:40px;transition:all .2s;
+}
+.module-info .tc-count{
+  display:inline-block;margin-top:6px;padding:2px 8px;
+  background:rgba(59,130,246,.15);color:#60a5fa;
+  border-radius:99px;font-size:10px;font-weight:700;
+}
+
+/* ── Run Button ── */
+.btn-run{
+  width:100%;padding:13px;border-radius:10px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#2563eb,#7c3aed);
+  color:white;font-size:14px;font-weight:700;letter-spacing:.02em;
+  transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:4px;
+}
+.btn-run:hover:not(:disabled){background:linear-gradient(135deg,#1d4ed8,#6d28d9);transform:translateY(-1px);box-shadow:0 4px 20px rgba(124,58,237,.4)}
+.btn-run:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-run .spinner{
+  width:16px;height:16px;border:2px solid rgba(255,255,255,.3);
+  border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none;
+}
+.btn-run.running .spinner{display:block}
+.btn-run.running .btn-icon{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Right column ── */
+.right-col{display:flex;flex-direction:column;gap:20px}
+
+/* ── Terminal ── */
+.terminal-panel{
+  background:#0d1117;border:1px solid var(--border);border-radius:14px;overflow:hidden;
+  display:none;
+}
+.terminal-panel.visible{display:block}
+.terminal-header{
+  background:var(--surface);padding:10px 16px;
+  display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);
+}
+.term-dots{display:flex;gap:6px}
+.term-dot{width:11px;height:11px;border-radius:50%}
+.term-dot.red{background:#ef4444}.term-dot.yellow{background:#f59e0b}.term-dot.green{background:#22c55e}
+.term-title{font-size:12px;color:var(--subtext);font-family:monospace;flex:1;text-align:center}
+.term-status{font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px}
+.term-status.running{background:rgba(245,158,11,.2);color:#fbbf24}
+.term-status.passed {background:rgba(34,197,94,.2); color:#4ade80}
+.term-status.failed {background:rgba(239,68,68,.2);  color:#f87171}
+.terminal-body{
+  padding:16px;font-family:'Courier New',monospace;font-size:12px;line-height:1.6;
+  height:320px;overflow-y:auto;color:#c9d1d9;
+}
+.t-line.stderr{color:#f87171}
+.t-line.pass  {color:#4ade80}
+.t-line.fail  {color:#f87171}
+.t-line.info  {color:#60a5fa}
+.t-line.cmd   {color:#a78bfa;font-weight:700}
+
+/* ── Progress bar ── */
+.run-progress{padding:0 16px 14px}
+.run-progress .bar{height:4px;background:var(--border);border-radius:99px;overflow:hidden}
+.run-progress .fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:99px;transition:width .5s}
+.run-progress .label{font-size:11px;color:var(--subtext);margin-top:6px;display:flex;justify-content:space-between}
+
+/* ── Results table ── */
+.results-panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;
+}
+.results-header{
+  padding:16px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.results-header h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--subtext)}
+.results-count{font-size:11px;color:var(--subtext);background:var(--surface2);padding:3px 10px;border-radius:99px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead th{
+  padding:10px 14px;text-align:left;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--subtext);
+  background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap;
+}
+tbody tr{border-bottom:1px solid rgba(46,50,72,.5);transition:background .15s}
+tbody tr:hover{background:var(--surface2)}
+tbody tr:last-child{border-bottom:none}
+td{padding:10px 14px;font-size:12px;vertical-align:middle}
+
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.badge-stage {background:rgba(59,130,246,.15);color:#60a5fa}
+.badge-dev   {background:rgba(245,158,11,.15);color:#fbbf24}
+.badge-prod  {background:rgba(239,68,68,.15); color:#f87171}
+.badge-pass  {background:rgba(34,197,94,.15); color:#4ade80}
+.badge-fail  {background:rgba(239,68,68,.15); color:#f87171}
+.badge-running{background:rgba(245,158,11,.15);color:#fbbf24;animation:flash 1s infinite}
+.badge-error {background:rgba(239,68,68,.2);  color:#fca5a5}
+@keyframes flash{0%,100%{opacity:1}50%{opacity:.5}}
+.badge-headed-yes{background:rgba(167,139,250,.15);color:#c4b5fd}
+.badge-headed-no {background:var(--surface2);color:var(--subtext)}
+
+.tc-counts{display:flex;gap:8px}
+.tc-pass{color:#4ade80;font-weight:700}
+.tc-fail{color:#f87171;font-weight:700}
+.tc-skip{color:var(--subtext)}
+
+.btn-log{
+  background:transparent;border:1px solid var(--border);color:var(--subtext);
+  padding:3px 10px;border-radius:6px;cursor:pointer;font-size:11px;
+  transition:all .15s;
+}
+.btn-log:hover{border-color:var(--blue);color:var(--blue)}
+
+.empty-state{
+  text-align:center;padding:48px 20px;
+  color:var(--subtext);font-size:13px;
+}
+.empty-state .icon{font-size:36px;margin-bottom:12px;opacity:.4}
+
+/* ── Log modal ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;
+  display:none;align-items:center;justify-content:center;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  width:90%;max-width:860px;max-height:80vh;display:flex;flex-direction:column;
+}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-head h4{font-size:14px;font-weight:700}
+.btn-close{background:transparent;border:none;color:var(--subtext);cursor:pointer;font-size:18px;padding:4px;line-height:1}
+.modal-body{flex:1;overflow-y:auto;padding:16px 20px;font-family:monospace;font-size:11px;line-height:1.7;white-space:pre-wrap;color:#c9d1d9;background:#0d1117;border-radius:0 0 14px 14px}
+
+/* ── Toast ── */
+.toast{
+  position:fixed;bottom:24px;right:24px;padding:12px 20px;
+  border-radius:10px;font-size:13px;font-weight:600;z-index:300;
+  transition:all .3s;transform:translateY(20px);opacity:0;pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:#166534;color:#4ade80;border:1px solid #15803d}
+.toast.error  {background:#7f1d1d;color:#f87171;border:1px solid #b91c1c}
+.toast.info   {background:#1e3a8a;color:#60a5fa;border:1px solid #1d4ed8}
+
+/* ── Footer ── */
+footer{
+  text-align:center;padding:20px;font-size:11px;color:var(--subtext);
+  border-top:1px solid var(--border);margin-top:32px;
+}
+
+/* ── Responsive ── */
+@media(max-width:900px){
+  .panels{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────────────────────────── -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🧪</div>
+    <div class="logo-text">
+      <h1>QA Test Automation Runner</h1>
+      <p>mPower CIS — Playwright E2E Suite</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="env-badge env-stage" id="headerEnvBadge">STAGE</span>
+    <span><span class="dot-live"></span></span>
+    <span id="liveClock">--:--:--</span>
+  </div>
+</header>
+
+<!-- ── Main ───────────────────────────────────────────────────────────────── -->
+<div class="container">
+
+  <!-- Stats Row -->
+  <div class="stats-grid">
+    <div class="stat-card blue">
+      <div class="val" id="statTotal">0</div>
+      <div class="lbl">Total Runs</div>
+      <div class="sub" id="statLastRun">No runs yet</div>
+    </div>
+    <div class="stat-card green">
+      <div class="val" id="statPassRate">—</div>
+      <div class="lbl">Pass Rate</div>
+      <div class="sub" id="statPassRateSub">Across all runs</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="val" id="statLastStatus">—</div>
+      <div class="lbl">Last Status</div>
+      <div class="sub" id="statLastModule">—</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="val" id="statAvgDur">—</div>
+      <div class="lbl">Avg Duration</div>
+      <div class="sub">Per test run</div>
+    </div>
+  </div>
+
+  <!-- Panels -->
+  <div class="panels">
+
+    <!-- Config Panel -->
+    <div class="config-panel">
+      <div class="panel-title"><span>⚙️</span> Configure Test Run</div>
+
+      <div class="form-group">
+        <label class="field-label">🌐 Environment</label>
+        <select id="selEnv" onchange="onEnvChange()">
+          <option value="">— Select Environment —</option>
+          <option value="Stage">Stage</option>
+          <option value="Dev">Dev</option>
+          <option value="Prod">Prod</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">📦 Test Module</label>
+        <select id="selModule" onchange="onModuleChange()">
+          <option value="">— Select Module —</option>
+          <option value="Complaint Registration (V1)">Complaint Registration (V1)</option>
+          <option value="Without SC Registration (V2)">Without SC Registration (V2)</option>
+          <option value="Complaint Type Config">Complaint Type Config</option>
+          <option value="Status Workflow Config">Status Workflow Config</option>
+        </select>
+        <div class="module-info" id="moduleInfo">Select a module to see details.</div>
+      </div>
+
+      <!-- SC Number — only shown for V1 Complaint Registration module -->
+      <div class="form-group" id="scNumberGroup" style="display:none">
+        <label class="field-label">🔢 SC Number</label>
+        <input
+          type="text"
+          id="scNumber"
+          placeholder="e.g. 183212P471000141  (leave blank for default)"
+          style="
+            width:100%;padding:10px 14px;border-radius:8px;
+            border:1px solid var(--border);background:var(--surface2);
+            color:var(--text);font-size:13px;outline:none;
+            font-family:monospace;letter-spacing:.04em;
+          "
+          oninput="checkCanRun()"
+        />
+        <div style="font-size:11px;color:var(--subtext);margin-top:5px">
+          Override the SC Number used in TC-002 to TC-025. Default: <code style="color:var(--cyan)">183212P471000141</code>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">🖥️ Browser Mode</label>
+        <select id="selHeaded">
+          <option value="No">No  —  Headless / Background (Recommended for CI)</option>
+          <option value="Yes">Yes  —  Headed / Visible Browser (Use for debugging)</option>
+        </select>
+      </div>
+
+      <button class="btn-run" id="btnRun" onclick="startRun()" disabled>
+        <span class="spinner"></span>
+        <span class="btn-icon">▶</span>
+        <span id="btnLabel">Run Tests</span>
+      </button>
+
+      <!-- Mini legend -->
+      <div style="margin-top:16px;padding:12px;background:var(--bg);border-radius:8px;font-size:11px;color:var(--subtext);line-height:1.7">
+        <div>🟢 <b style="color:#4ade80">Headless</b> — runs in background, fastest, used in CI/CD</div>
+        <div>🟣 <b style="color:#c4b5fd">Headed</b> — opens browser window, use for debugging only</div>
+        <div style="margin-top:6px;color:#475569">ℹ Prod environment runs are <b style="color:#f87171">read-only</b> — no data changes</div>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="right-col">
+
+      <!-- Live Terminal -->
+      <div class="terminal-panel" id="terminalPanel">
+        <div class="terminal-header">
+          <div class="term-dots">
+            <div class="term-dot red"></div>
+            <div class="term-dot yellow"></div>
+            <div class="term-dot green"></div>
+          </div>
+          <div class="term-title" id="termTitle">Terminal</div>
+          <div class="term-status running" id="termStatus">RUNNING</div>
+        </div>
+        <div class="run-progress">
+          <div class="bar"><div class="fill" id="progressFill"></div></div>
+          <div class="label">
+            <span id="progressLabel">Initialising…</span>
+            <span id="elapsedLabel">0s</span>
+          </div>
+        </div>
+        <div class="terminal-body" id="terminalBody"></div>
+      </div>
+
+      <!-- Results Table -->
+      <div class="results-panel">
+        <div class="results-header">
+          <h3>📋 Execution History</h3>
+          <span class="results-count" id="resultsCount">0 runs</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run ID</th>
+                <th>Date &amp; Time</th>
+                <th>Environment</th>
+                <th>Module</th>
+                <th>Mode</th>
+                <th>Status</th>
+                <th>Passed</th>
+                <th>Failed</th>
+                <th>Total</th>
+                <th>Duration</th>
+                <th>Log</th>
+              </tr>
+            </thead>
+            <tbody id="runsBody">
+              <tr>
+                <td colspan="11">
+                  <div class="empty-state">
+                    <div class="icon">🧪</div>
+                    No test runs yet. Configure and hit <b>Run Tests</b> to begin.
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  QA Test Automation Runner &nbsp;·&nbsp; mPower CIS &nbsp;·&nbsp; Playwright + Node.js &nbsp;·&nbsp; v1.0
+</footer>
+
+<!-- Log Modal -->
+<div class="modal-overlay" id="logModal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <h4 id="modalTitle">Run Log</h4>
+      <button class="btn-close" onclick="document.getElementById('logModal').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// State
+// ─────────────────────────────────────────────────────────────────────────────
+const MODULE_META = {
+  'Complaint Registration (V1)': {
+    file:  'V1-complaint-registration.spec.ts',
+    desc:  'SC number search, Registration Form tabs, SLA display after Type+Nature, validation',
+    tests: 16
+  },
+  'Without SC Registration (V2)': {
+    file:  'V2-without-sc-registration.spec.ts',
+    desc:  'New complaint without SC — cascade dropdowns (District→Mandal→Village→Habitation), complaint number capture',
+    tests: 14
+  },
+  'Complaint Type Config': {
+    file:  'ComplaintTypConfig.spec.ts',
+    desc:  'CRUD operations — Create / Update / Delete / Search + full lifecycle (19 tests, 6 negative cases)',
+    tests: 19
+  },
+  'Status Workflow Config': {
+    file:  'StatusWorkflow.spec.ts',
+    desc:  'CRUD operations — Create / Update / Delete / Search + full lifecycle (15 tests, 4 negative cases)',
+    tests: 15
+  },
+};
+
+let runs       = [];
+let currentRun = null;
+let elapsedTimer = null;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Clock
+// ─────────────────────────────────────────────────────────────────────────────
+function tickClock() {
+  const now = new Date();
+  document.getElementById('liveClock').textContent =
+    now.toLocaleTimeString('en-IN', { hour12: false });
+}
+setInterval(tickClock, 1000);
+tickClock();
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UI helpers
+// ─────────────────────────────────────────────────────────────────────────────
+function onEnvChange() {
+  const val = document.getElementById('selEnv').value;
+  const badge = document.getElementById('headerEnvBadge');
+  badge.textContent = val || 'NONE';
+  badge.className = `env-badge env-${val.toLowerCase()}`;
+  checkCanRun();
+}
+
+function onModuleChange() {
+  const val  = document.getElementById('selModule').value;
+  const info = document.getElementById('moduleInfo');
+  if (val && MODULE_META[val]) {
+    const m = MODULE_META[val];
+    info.innerHTML = `${m.desc}<br><span class="tc-count">📋 ${m.tests} Test Cases</span>`;
+  } else {
+    info.textContent = 'Select a module to see details.';
+  }
+  // Show SC Number input only for V1 Complaint Registration module
+  const scGroup = document.getElementById('scNumberGroup');
+  scGroup.style.display = (val === 'Complaint Registration (V1)') ? 'block' : 'none';
+  checkCanRun();
+}
+
+function checkCanRun() {
+  const btn = document.getElementById('btnRun');
+  const env = document.getElementById('selEnv').value;
+  const mod = document.getElementById('selModule').value;
+  btn.disabled = !(env && mod) || currentRun !== null;
+}
+
+function showToast(msg, type = 'info') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.className = 'toast', 3500);
+}
+
+function fmtDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12: false });
+}
+
+function fmtDur(secs) {
+  if (!secs && secs !== 0) return '—';
+  if (secs < 60) return `${secs}s`;
+  const m = Math.floor(secs / 60), s = secs % 60;
+  return `${m}m ${s}s`;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Start a run
+// ─────────────────────────────────────────────────────────────────────────────
+async function startRun() {
+  const env      = document.getElementById('selEnv').value;
+  const module   = document.getElementById('selModule').value;
+  const headed   = document.getElementById('selHeaded').value;
+  const scNumber = (document.getElementById('scNumber')?.value || '').trim();
+
+  if (!env || !module) { showToast('Please select Environment and Module', 'error'); return; }
+
+  const runId = Date.now().toString(36).toUpperCase();
+
+  // Update UI
+  const btn = document.getElementById('btnRun');
+  btn.classList.add('running');
+  btn.disabled = true;
+  document.getElementById('btnLabel').textContent = 'Running…';
+
+  // Show terminal
+  const terminal = document.getElementById('terminalPanel');
+  terminal.classList.add('visible');
+  const body = document.getElementById('terminalBody');
+  body.innerHTML = '';
+  document.getElementById('termTitle').textContent = `${env} / ${module} [${runId}]`;
+  document.getElementById('termStatus').className = 'term-status running';
+  document.getElementById('termStatus').textContent = 'RUNNING';
+  document.getElementById('progressFill').style.width = '5%';
+  document.getElementById('progressLabel').textContent = 'Starting…';
+
+  appendTermLine(`$ npx playwright test ${MODULE_META[module]?.file || module}${headed === 'Yes' ? ' --headed' : ''}`, 'cmd');
+  appendTermLine(`Environment: ${env}  |  Mode: ${headed === 'Yes' ? 'Headed' : 'Headless'}`, 'info');
+  appendTermLine('─'.repeat(60), 'info');
+
+  // Elapsed timer
+  let elapsed = 0;
+  elapsedTimer = setInterval(() => {
+    elapsed++;
+    document.getElementById('elapsedLabel').textContent = `${elapsed}s`;
+    // Fake progress until complete
+    const fill = Math.min(5 + elapsed * 1.5, 85);
+    document.getElementById('progressFill').style.width = `${fill}%`;
+  }, 1000);
+
+  // Add optimistic row to table
+  currentRun = { runId, environment: env, module, headed: headed === 'Yes', startTime: new Date().toISOString(), status: 'running', passed: 0, failed: 0, total: 0, duration: 0 };
+  runs.unshift(currentRun);
+  renderTable();
+
+  // POST to server
+  let res;
+  try {
+    res = await fetch('/api/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ environment: env, module, headed, runId, scNumber }),
+    });
+  } catch (err) {
+    finishRun('error', 0, 0, 0, 0, 0);
+    showToast('Server unreachable. Is server.js running?', 'error');
+    appendTermLine(`\n❌ Cannot connect to server: ${err.message}`, 'stderr');
+    return;
+  }
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: 'Unknown error' }));
+    finishRun('error', 0, 0, 0, 0, 0);
+    showToast(err.error || 'Failed to start run', 'error');
+    appendTermLine(`\n❌ ${err.error}`, 'stderr');
+    return;
+  }
+
+  // Read server response — use the SERVER's runId (not the client-generated one)
+  const serverData = await res.json().catch(() => ({}));
+  const serverRunId = serverData.runId || runId;
+
+  // Sync currentRun and table row to the server's runId
+  if (currentRun) {
+    currentRun.runId = serverRunId;
+    runs[0].runId    = serverRunId;
+    renderTable();
+  }
+
+  // Open SSE stream using the server's runId
+  const es = new EventSource(`/api/stream/${serverRunId}`);
+
+  es.addEventListener('output', e => {
+    const { type, text } = JSON.parse(e.data);
+    appendTermLine(text, type === 'stderr' ? 'stderr' : detectLineType(text));
+  });
+
+  es.addEventListener('complete', e => {
+    es.close();
+    const data = JSON.parse(e.data);
+    finishRun(data.status, data.passed, data.failed, data.skipped, data.total, data.duration);
+  });
+
+  es.onerror = () => {
+    es.close();
+    if (currentRun && currentRun.status === 'running') {
+      finishRun('error', 0, 0, 0, 0, 0);
+    }
+  };
+}
+
+function detectLineType(text) {
+  if (/✓|passed|PASS/.test(text)) return 'pass';
+  if (/✗|failed|FAIL|Error/.test(text)) return 'fail';
+  return 'stdout';
+}
+
+function appendTermLine(text, type = 'stdout') {
+  const body = document.getElementById('terminalBody');
+  const lines = text.split('\n');
+  lines.forEach(line => {
+    if (!line && lines.length > 1) return;
+    const el = document.createElement('div');
+    el.className = `t-line ${type}`;
+    el.textContent = line;
+    body.appendChild(el);
+  });
+  body.scrollTop = body.scrollHeight;
+}
+
+function finishRun(status, passed, failed, skipped, total, duration) {
+  clearInterval(elapsedTimer);
+
+  // Terminal status
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('termStatus').className = `term-status ${status}`;
+  document.getElementById('termStatus').textContent = status.toUpperCase();
+  document.getElementById('progressLabel').textContent =
+    status === 'passed' ? `✅ All tests passed` : status === 'failed' ? `❌ Some tests failed` : `⚠ Error`;
+
+  appendTermLine('─'.repeat(60), 'info');
+  if (total > 0) {
+    appendTermLine(`\n  Results: ${passed} passed / ${failed} failed / ${skipped} skipped / ${total} total`, status === 'passed' ? 'pass' : 'fail');
+    appendTermLine(`  Duration: ${fmtDur(duration)}\n`, 'info');
+  }
+
+  // Update run record
+  if (currentRun) {
+    currentRun.status   = status;
+    currentRun.passed   = passed;
+    currentRun.failed   = failed;
+    currentRun.skipped  = skipped;
+    currentRun.total    = total;
+    currentRun.duration = duration;
+    currentRun.endTime  = new Date().toISOString();
+  }
+
+  currentRun = null;
+
+  // Reset button
+  const btn = document.getElementById('btnRun');
+  btn.classList.remove('running');
+  document.getElementById('btnLabel').textContent = 'Run Tests';
+  checkCanRun();
+
+  renderTable();
+  updateStats();
+
+  const msg = status === 'passed'
+    ? `✅ Tests passed — ${passed}/${total}`
+    : status === 'failed'
+    ? `❌ ${failed} test(s) failed — ${passed}/${total} passed`
+    : '⚠ Run completed with errors';
+  showToast(msg, status === 'passed' ? 'success' : 'error');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Table rendering
+// ─────────────────────────────────────────────────────────────────────────────
+function renderTable() {
+  const tbody = document.getElementById('runsBody');
+  document.getElementById('resultsCount').textContent = `${runs.length} run${runs.length !== 1 ? 's' : ''}`;
+
+  if (runs.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="11"><div class="empty-state"><div class="icon">🧪</div>No test runs yet. Configure and hit <b>Run Tests</b> to begin.</div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = runs.map(r => {
+    const envCls  = `badge badge-${r.environment.toLowerCase()}`;
+    const stCls   = r.status === 'running' ? 'badge badge-running' : r.status === 'passed' ? 'badge badge-pass' : r.status === 'failed' ? 'badge badge-fail' : 'badge badge-error';
+    const headCls = r.headed ? 'badge badge-headed-yes' : 'badge badge-headed-no';
+    const stIcon  = r.status === 'running' ? '⏳' : r.status === 'passed' ? '✅' : r.status === 'failed' ? '❌' : '⚠️';
+
+    return `<tr>
+      <td style="font-family:monospace;font-size:11px;color:var(--subtext)">${r.runId}</td>
+      <td style="white-space:nowrap;font-size:11px">${fmtDate(r.startTime)}</td>
+      <td><span class="${envCls}">${r.environment}</span></td>
+      <td style="font-size:12px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.module}</td>
+      <td><span class="${headCls}">${r.headed ? 'Headed' : 'Headless'}</span></td>
+      <td><span class="${stCls}">${stIcon} ${r.status}</span></td>
+      <td class="tc-pass">${r.passed || (r.status === 'running' ? '—' : 0)}</td>
+      <td class="tc-fail">${r.failed || (r.status === 'running' ? '—' : 0)}</td>
+      <td style="color:var(--subtext)">${r.total || (r.status === 'running' ? '—' : 0)}</td>
+      <td style="color:var(--subtext)">${r.status === 'running' ? '<span id="liveElapsed" style="color:#fbbf24">…</span>' : fmtDur(r.duration)}</td>
+      <td><button class="btn-log" onclick="viewLog('${r.runId}')">View</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function updateStats() {
+  const completed = runs.filter(r => r.status !== 'running');
+  document.getElementById('statTotal').textContent = runs.length;
+  document.getElementById('statLastRun').textContent = runs.length > 0 ? `Last: ${fmtDate(runs[0].startTime).split(',')[0]}` : 'No runs yet';
+
+  if (completed.length > 0) {
+    const passed = completed.filter(r => r.status === 'passed').length;
+    const rate   = Math.round((passed / completed.length) * 100);
+    document.getElementById('statPassRate').textContent = `${rate}%`;
+    document.getElementById('statPassRateSub').textContent = `${passed}/${completed.length} runs passed`;
+
+    const last = runs[0];
+    document.getElementById('statLastStatus').textContent = last.status === 'passed' ? '✅' : last.status === 'failed' ? '❌' : last.status;
+    document.getElementById('statLastModule').textContent = last.module.split(' ').slice(0, 2).join(' ');
+
+    const avgDur = Math.round(completed.reduce((s, r) => s + (r.duration || 0), 0) / completed.length);
+    document.getElementById('statAvgDur').textContent = fmtDur(avgDur);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Log modal
+// ─────────────────────────────────────────────────────────────────────────────
+async function viewLog(runId) {
+  const run = runs.find(r => r.runId === runId);
+  if (!run) return;
+
+  document.getElementById('modalTitle').textContent = `Log — ${run.module} | ${run.environment} | ${fmtDate(run.startTime)}`;
+
+  let body = `Run ID   : ${run.runId}\nModule   : ${run.module}\nEnv      : ${run.environment}\nStatus   : ${run.status}\nPassed   : ${run.passed}  Failed : ${run.failed}  Total : ${run.total}\nDuration : ${fmtDur(run.duration)}\n${'─'.repeat(60)}\n`;
+
+  // Fetch full output from server
+  try {
+    const res  = await fetch(`/api/runs/${runId}`);
+    const data = await res.json();
+    if (data.outputLines) {
+      body += data.outputLines.map(l => l.text).join('');
+    }
+  } catch {
+    body += '(Could not fetch log from server — server may not be running)';
+  }
+
+  document.getElementById('modalBody').textContent = body;
+  document.getElementById('logModal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target.id === 'logModal') document.getElementById('logModal').classList.remove('open');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Poll server for history on load
+// ─────────────────────────────────────────────────────────────────────────────
+async function loadHistory() {
+  try {
+    const res  = await fetch('/api/runs');
+    const data = await res.json();
+    if (data.length > 0) {
+      runs = data;
+      renderTable();
+      updateStats();
+    }
+  } catch { /* server not running — that's fine, show empty state */ }
+}
+
+// Poll every 5s to catch runs started from elsewhere
+setInterval(async () => {
+  if (currentRun) return; // don't interfere during active run
+  await loadHistory();
+}, 5000);
+
+loadHistory();
+</script>
+</body>
+</html>
