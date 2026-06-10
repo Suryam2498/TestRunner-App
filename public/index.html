@@ -26,8 +26,6 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,monospace;font-size:14px;min-height:100vh}
-
-/* ── Scrollbar ── */
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:var(--surface)}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
@@ -45,10 +43,7 @@ header{
 .logo-text h1{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-.3px}
 .logo-text p{font-size:11px;color:var(--subtext);margin-top:1px}
 .header-right{display:flex;align-items:center;gap:16px}
-.env-badge{
-  padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;
-  text-transform:uppercase;letter-spacing:.06em;
-}
+.env-badge{padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .env-stage{background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.3)}
 .env-dev  {background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.3)}
 .env-prod {background:rgba(239,68,68,.15); color:#f87171;border:1px solid rgba(239,68,68,.3)}
@@ -56,18 +51,28 @@ header{
 .dot-live{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;margin-right:6px}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.2)}}
 
+/* ── Nav Tabs ── */
+.nav-tabs{
+  display:flex;gap:0;padding:0 28px;
+  background:var(--surface);border-bottom:1px solid var(--border);
+}
+.nav-tab{
+  padding:12px 20px;font-size:13px;font-weight:600;cursor:pointer;
+  border-bottom:2px solid transparent;color:var(--subtext);
+  transition:all .2s;user-select:none;
+}
+.nav-tab:hover{color:var(--text)}
+.nav-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+
 /* ── Layout ── */
-.container{max-width:1280px;margin:0 auto;padding:24px 28px}
+.container{max-width:1400px;margin:0 auto;padding:24px 28px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
 
 /* ── Stats row ── */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
-.stat-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:12px;
-  padding:20px;position:relative;overflow:hidden;
-}
-.stat-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:3px;
-}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
 .stat-card.green::before{background:linear-gradient(90deg,var(--green),#4ade80)}
 .stat-card.blue ::before{background:linear-gradient(90deg,var(--blue),#60a5fa)}
 .stat-card.orange::before{background:linear-gradient(90deg,var(--orange),#fbbf24)}
@@ -80,80 +85,76 @@ header{
 .stat-card .lbl{font-size:11px;color:var(--subtext);text-transform:uppercase;letter-spacing:.06em}
 .stat-card .sub{font-size:11px;color:var(--subtext);margin-top:4px}
 
+/* ── Queue status bar ── */
+.queue-bar{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:14px 20px;margin-bottom:20px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.queue-bar .q-label{font-size:12px;font-weight:700;color:var(--subtext);text-transform:uppercase;letter-spacing:.06em}
+.queue-slot{
+  display:flex;align-items:center;gap:8px;padding:6px 12px;
+  background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  font-size:11px;font-family:monospace;
+}
+.queue-slot.active-slot{border-color:var(--orange);background:rgba(245,158,11,.08)}
+.queue-slot.pending-slot{border-color:var(--border)}
+.slot-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.slot-dot.running{background:var(--orange);animation:pulse 1.5s infinite}
+.slot-dot.pending{background:var(--subtext)}
+.queue-empty{font-size:12px;color:var(--subtext);font-style:italic}
+
 /* ── Panels ── */
 .panels{display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start}
 
 /* ── Config Panel ── */
-.config-panel{
-  background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;
-}
-.panel-title{
-  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
-  color:var(--subtext);margin-bottom:20px;display:flex;align-items:center;gap-8px;
-}
-.panel-title span{margin-right:8px}
-
+.config-panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
+.panel-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--subtext);margin-bottom:20px;display:flex;align-items:center;gap:8px}
 .form-group{margin-bottom:18px}
-label.field-label{
-  display:block;font-size:12px;font-weight:600;color:var(--subtext);
-  text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;
-}
+label.field-label{display:block;font-size:12px;font-weight:600;color:var(--subtext);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
 select,input{
   width:100%;padding:10px 14px;background:var(--surface2);
   border:1px solid var(--border);border-radius:8px;
-  color:var(--text);font-size:13px;outline:none;
-  transition:border-color .2s;cursor:pointer;
+  color:var(--text);font-size:13px;outline:none;transition:border-color .2s;cursor:pointer;
   appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238892a4' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:calc(100% - 12px) center;
-  padding-right:32px;
+  background-repeat:no-repeat;background-position:calc(100% - 12px) center;padding-right:32px;
 }
 select:focus,input:focus{border-color:var(--blue)}
 select:hover{border-color:#4e5675}
+.module-info{margin-top:8px;padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border);font-size:11px;color:var(--subtext);line-height:1.5;min-height:40px;transition:all .2s}
+.module-info .tc-count{display:inline-block;margin-top:6px;padding:2px 8px;background:rgba(59,130,246,.15);color:#60a5fa;border-radius:99px;font-size:10px;font-weight:700}
 
-.module-info{
-  margin-top:8px;padding:10px 12px;background:var(--bg);
-  border-radius:8px;border:1px solid var(--border);
-  font-size:11px;color:var(--subtext);line-height:1.5;
-  min-height:40px;transition:all .2s;
-}
-.module-info .tc-count{
-  display:inline-block;margin-top:6px;padding:2px 8px;
-  background:rgba(59,130,246,.15);color:#60a5fa;
-  border-radius:99px;font-size:10px;font-weight:700;
-}
-
-/* ── Run Button ── */
+/* ── Buttons ── */
+.btn-row{display:flex;gap:10px;margin-top:4px}
 .btn-run{
-  width:100%;padding:13px;border-radius:10px;border:none;cursor:pointer;
+  flex:1;padding:13px;border-radius:10px;border:none;cursor:pointer;
   background:linear-gradient(135deg,#2563eb,#7c3aed);
   color:white;font-size:14px;font-weight:700;letter-spacing:.02em;
   transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;
-  margin-top:4px;
 }
 .btn-run:hover:not(:disabled){background:linear-gradient(135deg,#1d4ed8,#6d28d9);transform:translateY(-1px);box-shadow:0 4px 20px rgba(124,58,237,.4)}
 .btn-run:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn-run .spinner{
-  width:16px;height:16px;border:2px solid rgba(255,255,255,.3);
-  border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none;
-}
+.btn-run .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none}
 .btn-run.running .spinner{display:block}
 .btn-run.running .btn-icon{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
+.btn-all{
+  padding:13px 14px;border-radius:10px;border:none;cursor:pointer;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);font-size:13px;font-weight:600;
+  transition:all .2s;white-space:nowrap;
+}
+.btn-all:hover:not(:disabled){border-color:var(--purple);color:var(--purple)}
+.btn-all:disabled{opacity:.4;cursor:not-allowed}
 
 /* ── Right column ── */
 .right-col{display:flex;flex-direction:column;gap:20px}
 
 /* ── Terminal ── */
-.terminal-panel{
-  background:#0d1117;border:1px solid var(--border);border-radius:14px;overflow:hidden;
-  display:none;
-}
+.terminal-panel{background:#0d1117;border:1px solid var(--border);border-radius:14px;overflow:hidden;display:none}
 .terminal-panel.visible{display:block}
-.terminal-header{
-  background:var(--surface);padding:10px 16px;
-  display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);
-}
+.terminal-header{background:var(--surface);padding:10px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
 .term-dots{display:flex;gap:6px}
 .term-dot{width:11px;height:11px;border-radius:50%}
 .term-dot.red{background:#ef4444}.term-dot.yellow{background:#f59e0b}.term-dot.green{background:#22c55e}
@@ -162,122 +163,128 @@ select:hover{border-color:#4e5675}
 .term-status.running{background:rgba(245,158,11,.2);color:#fbbf24}
 .term-status.passed {background:rgba(34,197,94,.2); color:#4ade80}
 .term-status.failed {background:rgba(239,68,68,.2);  color:#f87171}
-.terminal-body{
-  padding:16px;font-family:'Courier New',monospace;font-size:12px;line-height:1.6;
-  height:320px;overflow-y:auto;color:#c9d1d9;
-}
+.terminal-body{padding:16px;font-family:'Courier New',monospace;font-size:12px;line-height:1.6;height:320px;overflow-y:auto;color:#c9d1d9}
 .t-line.stderr{color:#f87171}
 .t-line.pass  {color:#4ade80}
 .t-line.fail  {color:#f87171}
 .t-line.info  {color:#60a5fa}
 .t-line.cmd   {color:#a78bfa;font-weight:700}
-
-/* ── Progress bar ── */
 .run-progress{padding:0 16px 14px}
 .run-progress .bar{height:4px;background:var(--border);border-radius:99px;overflow:hidden}
 .run-progress .fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:99px;transition:width .5s}
 .run-progress .label{font-size:11px;color:var(--subtext);margin-top:6px;display:flex;justify-content:space-between}
 
 /* ── Results table ── */
-.results-panel{
-  background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;
-}
-.results-header{
-  padding:16px 20px;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-}
+.results-panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.results-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .results-header h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--subtext)}
 .results-count{font-size:11px;color:var(--subtext);background:var(--surface2);padding:3px 10px;border-radius:99px}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
-thead th{
-  padding:10px 14px;text-align:left;font-size:11px;font-weight:700;
-  text-transform:uppercase;letter-spacing:.06em;color:var(--subtext);
-  background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap;
-}
+thead th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--subtext);background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap}
 tbody tr{border-bottom:1px solid rgba(46,50,72,.5);transition:background .15s}
 tbody tr:hover{background:var(--surface2)}
 tbody tr:last-child{border-bottom:none}
 td{padding:10px 14px;font-size:12px;vertical-align:middle}
-
 .badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
-.badge-stage {background:rgba(59,130,246,.15);color:#60a5fa}
-.badge-dev   {background:rgba(245,158,11,.15);color:#fbbf24}
-.badge-prod  {background:rgba(239,68,68,.15); color:#f87171}
-.badge-pass  {background:rgba(34,197,94,.15); color:#4ade80}
-.badge-fail  {background:rgba(239,68,68,.15); color:#f87171}
+.badge-stage  {background:rgba(59,130,246,.15);color:#60a5fa}
+.badge-dev    {background:rgba(245,158,11,.15);color:#fbbf24}
+.badge-prod   {background:rgba(239,68,68,.15); color:#f87171}
+.badge-pass   {background:rgba(34,197,94,.15); color:#4ade80}
+.badge-fail   {background:rgba(239,68,68,.15); color:#f87171}
 .badge-running{background:rgba(245,158,11,.15);color:#fbbf24;animation:flash 1s infinite}
-.badge-error {background:rgba(239,68,68,.2);  color:#fca5a5}
+.badge-error  {background:rgba(239,68,68,.2);  color:#fca5a5}
+.badge-webhook{background:rgba(34,211,238,.15);color:#67e8f9}
+.badge-manual {background:var(--surface2);color:var(--subtext)}
 @keyframes flash{0%,100%{opacity:1}50%{opacity:.5}}
 .badge-headed-yes{background:rgba(167,139,250,.15);color:#c4b5fd}
 .badge-headed-no {background:var(--surface2);color:var(--subtext)}
-
-.tc-counts{display:flex;gap:8px}
 .tc-pass{color:#4ade80;font-weight:700}
 .tc-fail{color:#f87171;font-weight:700}
-.tc-skip{color:var(--subtext)}
-
-.btn-log{
-  background:transparent;border:1px solid var(--border);color:var(--subtext);
-  padding:3px 10px;border-radius:6px;cursor:pointer;font-size:11px;
-  transition:all .15s;
-}
+.btn-log{background:transparent;border:1px solid var(--border);color:var(--subtext);padding:3px 10px;border-radius:6px;cursor:pointer;font-size:11px;transition:all .15s}
 .btn-log:hover{border-color:var(--blue);color:var(--blue)}
-
-.empty-state{
-  text-align:center;padding:48px 20px;
-  color:var(--subtext);font-size:13px;
-}
+.empty-state{text-align:center;padding:48px 20px;color:var(--subtext);font-size:13px}
 .empty-state .icon{font-size:36px;margin-bottom:12px;opacity:.4}
 
-/* ── Log modal ── */
-.modal-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;
-  display:none;align-items:center;justify-content:center;
-}
+/* ── History filters ── */
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--border)}
+.filter-row select{width:auto;min-width:140px;font-size:12px;padding:7px 30px 7px 10px}
+.filter-row .btn-filter{padding:7px 16px;border-radius:8px;border:none;cursor:pointer;background:var(--blue);color:white;font-size:12px;font-weight:600;transition:background .2s}
+.filter-row .btn-filter:hover{background:#2563eb}
+.filter-row .btn-reset{padding:7px 14px;border-radius:8px;border:1px solid var(--border);cursor:pointer;background:transparent;color:var(--subtext);font-size:12px;transition:all .2s}
+.filter-row .btn-reset:hover{border-color:var(--text);color:var(--text)}
+.pagination{display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid var(--border)}
+.pagination button{padding:5px 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;font-size:12px;transition:all .2s}
+.pagination button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.pagination button:disabled{opacity:.3;cursor:not-allowed}
+.pagination .page-info{font-size:12px;color:var(--subtext);margin:0 8px}
+
+/* ── Trend chart ── */
+.trend-section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px}
+.trend-section h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--subtext);margin-bottom:16px}
+.trend-bars{display:flex;align-items:flex-end;gap:4px;height:80px}
+.trend-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%}
+.trend-bar-stack{width:100%;display:flex;flex-direction:column;justify-content:flex-end;height:72px}
+.trend-bar-pass{background:var(--green);border-radius:3px 3px 0 0;min-height:2px;transition:height .3s}
+.trend-bar-fail{background:var(--red);border-radius:3px 3px 0 0;min-height:2px;transition:height .3s}
+.trend-bar-label{font-size:9px;color:var(--subtext);white-space:nowrap;overflow:hidden;max-width:30px;text-overflow:ellipsis}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:16px}
+.module-stat-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px}
+.module-stat-card .ms-name{font-size:12px;font-weight:600;margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-rate-bar{height:6px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.ms-rate-fill{height:100%;border-radius:99px;transition:width .5s}
+.ms-meta{font-size:11px;color:var(--subtext);display:flex;justify-content:space-between}
+
+/* ── CI/CD panel ── */
+.cicd-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cicd-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
+.cicd-card h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--subtext);margin-bottom:16px}
+.code-block{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-family:'Courier New',monospace;font-size:12px;line-height:1.7;color:#c9d1d9;overflow-x:auto;white-space:pre;position:relative}
+.code-block .copy-btn{position:absolute;top:8px;right:8px;padding:3px 8px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;color:var(--subtext);font-size:10px;cursor:pointer;font-family:sans-serif;transition:all .2s}
+.code-block .copy-btn:hover{color:var(--text);border-color:var(--text)}
+.cicd-note{font-size:12px;color:var(--subtext);margin-top:12px;line-height:1.6}
+.cicd-note code{background:var(--surface2);padding:1px 5px;border-radius:4px;color:var(--cyan);font-size:11px}
+.endpoint-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.method-badge{padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700;font-family:monospace}
+.method-post{background:rgba(34,197,94,.15);color:#4ade80}
+.method-get {background:rgba(59,130,246,.15);color:#60a5fa}
+.method-del {background:rgba(239,68,68,.15); color:#f87171}
+.endpoint-path{font-family:monospace;font-size:12px;color:var(--text)}
+
+/* ── Modal ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:none;align-items:center;justify-content:center}
 .modal-overlay.open{display:flex}
-.modal{
-  background:var(--surface);border:1px solid var(--border);border-radius:14px;
-  width:90%;max-width:860px;max-height:80vh;display:flex;flex-direction:column;
-}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:14px;width:90%;max-width:860px;max-height:80vh;display:flex;flex-direction:column}
 .modal-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
 .modal-head h4{font-size:14px;font-weight:700}
 .btn-close{background:transparent;border:none;color:var(--subtext);cursor:pointer;font-size:18px;padding:4px;line-height:1}
 .modal-body{flex:1;overflow-y:auto;padding:16px 20px;font-family:monospace;font-size:11px;line-height:1.7;white-space:pre-wrap;color:#c9d1d9;background:#0d1117;border-radius:0 0 14px 14px}
 
 /* ── Toast ── */
-.toast{
-  position:fixed;bottom:24px;right:24px;padding:12px 20px;
-  border-radius:10px;font-size:13px;font-weight:600;z-index:300;
-  transition:all .3s;transform:translateY(20px);opacity:0;pointer-events:none;
-}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:300;transition:all .3s;transform:translateY(20px);opacity:0;pointer-events:none}
 .toast.show{transform:translateY(0);opacity:1}
 .toast.success{background:#166534;color:#4ade80;border:1px solid #15803d}
 .toast.error  {background:#7f1d1d;color:#f87171;border:1px solid #b91c1c}
 .toast.info   {background:#1e3a8a;color:#60a5fa;border:1px solid #1d4ed8}
 
-/* ── Footer ── */
-footer{
-  text-align:center;padding:20px;font-size:11px;color:var(--subtext);
-  border-top:1px solid var(--border);margin-top:32px;
-}
+footer{text-align:center;padding:20px;font-size:11px;color:var(--subtext);border-top:1px solid var(--border);margin-top:32px}
 
-/* ── Responsive ── */
 @media(max-width:900px){
   .panels{grid-template-columns:1fr}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .cicd-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<!-- ── Header ─────────────────────────────────────────────────────────────── -->
+<!-- ── Header ── -->
 <header>
   <div class="logo">
     <div class="logo-icon">🧪</div>
     <div class="logo-text">
       <h1>QA Test Automation Runner</h1>
-      <p>mPower CIS — Playwright E2E Suite</p>
+      <p>mPower CIS — Playwright E2E Suite &nbsp;·&nbsp; <span style="color:var(--green)">v2 Enterprise</span></p>
     </div>
   </div>
   <div class="header-right">
@@ -287,7 +294,18 @@ footer{
   </div>
 </header>
 
-<!-- ── Main ───────────────────────────────────────────────────────────────── -->
+<!-- ── Tab Navigation ── -->
+<nav class="nav-tabs">
+  <div class="nav-tab active" onclick="switchTab('dashboard')">🚀 Dashboard</div>
+  <div class="nav-tab" onclick="switchTab('history')">📋 History</div>
+  <div class="nav-tab" onclick="switchTab('analytics')">📊 Analytics</div>
+  <div class="nav-tab" onclick="switchTab('cicd')">🔗 CI/CD</div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- TAB: DASHBOARD -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<div id="tab-dashboard" class="tab-panel active">
 <div class="container">
 
   <!-- Stats Row -->
@@ -314,12 +332,18 @@ footer{
     </div>
   </div>
 
+  <!-- Queue Status Bar -->
+  <div class="queue-bar" id="queueBar">
+    <span class="q-label">⚡ Queue</span>
+    <span id="queueSlots" class="queue-empty">Idle — no active runs</span>
+  </div>
+
   <!-- Panels -->
   <div class="panels">
 
     <!-- Config Panel -->
     <div class="config-panel">
-      <div class="panel-title"><span>⚙️</span> Configure Test Run</div>
+      <div class="panel-title">⚙️ Configure Test Run</div>
 
       <div class="form-group">
         <label class="field-label">🌐 Environment</label>
@@ -343,45 +367,40 @@ footer{
         <div class="module-info" id="moduleInfo">Select a module to see details.</div>
       </div>
 
-      <!-- SC Number — only shown for V1 Complaint Registration module -->
       <div class="form-group" id="scNumberGroup" style="display:none">
         <label class="field-label">🔢 SC Number</label>
-        <input
-          type="text"
-          id="scNumber"
+        <input type="text" id="scNumber"
           placeholder="e.g. 183212P471000141  (leave blank for default)"
-          style="
-            width:100%;padding:10px 14px;border-radius:8px;
-            border:1px solid var(--border);background:var(--surface2);
-            color:var(--text);font-size:13px;outline:none;
-            font-family:monospace;letter-spacing:.04em;
-          "
-          oninput="checkCanRun()"
-        />
+          style="appearance:none;background-image:none;padding-right:14px"
+          oninput="checkCanRun()"/>
         <div style="font-size:11px;color:var(--subtext);margin-top:5px">
-          Override the SC Number used in TC-002 to TC-025. Default: <code style="color:var(--cyan)">183212P471000141</code>
+          Override SC Number in TC-002 to TC-025. Default: <code style="color:var(--cyan)">183212P471000141</code>
         </div>
       </div>
 
       <div class="form-group">
         <label class="field-label">🖥️ Browser Mode</label>
         <select id="selHeaded">
-          <option value="No">No  —  Headless / Background (Recommended for CI)</option>
-          <option value="Yes">Yes  —  Headed / Visible Browser (Use for debugging)</option>
+          <option value="No">No  —  Headless / Background (CI)</option>
+          <option value="Yes">Yes  —  Headed / Visible Browser</option>
         </select>
       </div>
 
-      <button class="btn-run" id="btnRun" onclick="startRun()" disabled>
-        <span class="spinner"></span>
-        <span class="btn-icon">▶</span>
-        <span id="btnLabel">Run Tests</span>
-      </button>
+      <div class="btn-row">
+        <button class="btn-run" id="btnRun" onclick="startRun()" disabled>
+          <span class="spinner"></span>
+          <span class="btn-icon">▶</span>
+          <span id="btnLabel">Run Tests</span>
+        </button>
+        <button class="btn-all" id="btnAll" onclick="runAllModules()" disabled title="Queue all 4 modules simultaneously">
+          ⚡ All
+        </button>
+      </div>
 
-      <!-- Mini legend -->
       <div style="margin-top:16px;padding:12px;background:var(--bg);border-radius:8px;font-size:11px;color:var(--subtext);line-height:1.7">
         <div>🟢 <b style="color:#4ade80">Headless</b> — runs in background, fastest, used in CI/CD</div>
         <div>🟣 <b style="color:#c4b5fd">Headed</b> — opens browser window, use for debugging only</div>
-        <div style="margin-top:6px;color:#475569">ℹ Prod environment runs are <b style="color:#f87171">read-only</b> — no data changes</div>
+        <div>⚡ <b style="color:#fbbf24">All</b> — queues all 4 modules to run in parallel (max 4 workers)</div>
       </div>
     </div>
 
@@ -409,10 +428,10 @@ footer{
         <div class="terminal-body" id="terminalBody"></div>
       </div>
 
-      <!-- Results Table -->
+      <!-- Recent Runs Table (last 20 from DB) -->
       <div class="results-panel">
         <div class="results-header">
-          <h3>📋 Execution History</h3>
+          <h3>📋 Recent Runs</h3>
           <span class="results-count" id="resultsCount">0 runs</span>
         </div>
         <div class="table-wrap">
@@ -420,27 +439,21 @@ footer{
             <thead>
               <tr>
                 <th>Run ID</th>
-                <th>Date &amp; Time</th>
-                <th>Environment</th>
+                <th>Started</th>
+                <th>Env</th>
                 <th>Module</th>
                 <th>Mode</th>
+                <th>By</th>
                 <th>Status</th>
-                <th>Passed</th>
-                <th>Failed</th>
+                <th>✅</th>
+                <th>❌</th>
                 <th>Total</th>
                 <th>Duration</th>
                 <th>Log</th>
               </tr>
             </thead>
             <tbody id="runsBody">
-              <tr>
-                <td colspan="11">
-                  <div class="empty-state">
-                    <div class="icon">🧪</div>
-                    No test runs yet. Configure and hit <b>Run Tests</b> to begin.
-                  </div>
-                </td>
-              </tr>
+              <tr><td colspan="12"><div class="empty-state"><div class="icon">🧪</div>No test runs yet. Configure and hit <b>Run Tests</b> to begin.</div></td></tr>
             </tbody>
           </table>
         </div>
@@ -448,11 +461,273 @@ footer{
 
     </div>
   </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- TAB: HISTORY -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<div id="tab-history" class="tab-panel">
+<div class="container">
+  <div class="results-panel">
+    <div class="results-header">
+      <h3>📋 Full Execution History</h3>
+      <span class="results-count" id="historyCount">—</span>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-row">
+      <select id="hFilterEnv" style="appearance:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238892a4' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:calc(100% - 8px) center;padding-right:28px">
+        <option value="">All Environments</option>
+        <option value="Stage">Stage</option>
+        <option value="Dev">Dev</option>
+        <option value="Prod">Prod</option>
+      </select>
+      <select id="hFilterModule" style="appearance:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238892a4' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:calc(100% - 8px) center;padding-right:28px;min-width:200px">
+        <option value="">All Modules</option>
+        <option value="Complaint Registration (V1)">Complaint Registration (V1)</option>
+        <option value="Without SC Registration (V2)">Without SC Registration (V2)</option>
+        <option value="Complaint Type Config">Complaint Type Config</option>
+        <option value="Status Workflow Config">Status Workflow Config</option>
+      </select>
+      <select id="hFilterStatus" style="appearance:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238892a4' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:calc(100% - 8px) center;padding-right:28px">
+        <option value="">All Statuses</option>
+        <option value="passed">Passed</option>
+        <option value="failed">Failed</option>
+        <option value="running">Running</option>
+        <option value="error">Error</option>
+      </select>
+      <button class="btn-filter" onclick="loadHistory(0)">Apply</button>
+      <button class="btn-reset" onclick="resetFilters()">Reset</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Run ID</th>
+            <th>Started</th>
+            <th>Env</th>
+            <th>Module</th>
+            <th>Triggered by</th>
+            <th>Status</th>
+            <th>✅</th>
+            <th>❌</th>
+            <th>Total</th>
+            <th>Duration</th>
+            <th>Log</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr><td colspan="11"><div class="empty-state"><div class="icon">🔍</div>Loading history…</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" id="historyPagination" style="display:none">
+      <button id="histPrevBtn" onclick="historyPage(-1)" disabled>← Prev</button>
+      <span class="page-info" id="histPageInfo"></span>
+      <button id="histNextBtn" onclick="historyPage(1)">Next →</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- TAB: ANALYTICS -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<div id="tab-analytics" class="tab-panel">
+<div class="container">
+
+  <!-- Trend chart -->
+  <div class="trend-section">
+    <h3>📈 30-Day Pass/Fail Trend</h3>
+    <div class="trend-bars" id="trendBars">
+      <div class="queue-empty" style="align-self:center;margin:auto">Loading trend data…</div>
+    </div>
+    <div style="display:flex;gap:16px;margin-top:12px;font-size:11px">
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--green);border-radius:2px;margin-right:4px"></span>Passed</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--red);border-radius:2px;margin-right:4px"></span>Failed</span>
+    </div>
+  </div>
+
+  <!-- Per-module stats -->
+  <div class="trend-section">
+    <h3>📦 Per-Module Stats</h3>
+    <div class="module-grid" id="moduleStatsGrid">
+      <div class="queue-empty">Loading…</div>
+    </div>
+  </div>
+
+  <!-- Overall summary -->
+  <div class="stats-grid" id="analyticsStats" style="margin-bottom:0">
+    <div class="stat-card blue" ><div class="val" id="aTotal">—</div><div class="lbl">Total Runs</div></div>
+    <div class="stat-card green"><div class="val" id="aPassRate">—</div><div class="lbl">Overall Pass Rate</div></div>
+    <div class="stat-card red"  style="--red:#ef4444"><div class="val" id="aFailed" style="color:var(--red)">—</div><div class="lbl">Failed Runs</div></div>
+    <div class="stat-card purple"><div class="val" id="aAvgDur">—</div><div class="lbl">Avg Duration</div></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- TAB: CI/CD -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<div id="tab-cicd" class="tab-panel">
+<div class="container">
+  <div class="cicd-grid">
+
+    <!-- Inbound trigger -->
+    <div class="cicd-card">
+      <h3>📥 Trigger a Run (Inbound)</h3>
+      <p class="cicd-note">POST to <code>/api/trigger</code> from any CI system to queue a test run.</p>
+      <br>
+
+      <div class="endpoint-row">
+        <span class="method-badge method-post">POST</span>
+        <span class="endpoint-path">/api/trigger</span>
+      </div>
+
+      <p class="cicd-note" style="margin-bottom:8px">Headers:</p>
+      <div class="code-block">x-api-key: your-secret-key
+x-trigger-source: github-actions</div>
+
+      <p class="cicd-note" style="margin:12px 0 8px">Body (JSON):</p>
+      <div class="code-block" style="position:relative">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+{
+  "environment": "Stage",
+  "module": "Complaint Type Config",
+  "headed": "No",
+  "scNumber": ""
+}</div>
+
+      <p class="cicd-note" style="margin:12px 0 8px">curl example:</p>
+      <div class="code-block" style="position:relative">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+curl -X POST http://localhost:3333/api/trigger \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: your-secret-key" \
+  -d '{
+    "environment": "Stage",
+    "module": "Complaint Type Config",
+    "headed": "No"
+  }'</div>
+    </div>
+
+    <!-- GitHub Actions workflow -->
+    <div class="cicd-card">
+      <h3>⚙️ GitHub Actions Workflow</h3>
+      <p class="cicd-note">Add this to <code>.github/workflows/qa.yml</code> in your repo.</p>
+      <br>
+      <div class="code-block" style="position:relative">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+name: QA Tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      module:
+        description: 'Module to test'
+        required: false
+        default: 'Complaint Type Config'
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger QA Run
+        run: |
+          curl -X POST ${{ secrets.QA_RUNNER_URL }}/api/trigger \
+            -H "Content-Type: application/json" \
+            -H "x-api-key: ${{ secrets.QA_API_KEY }}" \
+            -H "x-trigger-source: github-actions" \
+            -d '{
+              "environment": "Stage",
+              "module": "${{ inputs.module }}",
+              "headed": "No"
+            }'</div>
+
+      <p class="cicd-note" style="margin-top:12px">
+        Set <code>QA_RUNNER_URL</code> and <code>QA_API_KEY</code> in GitHub → Settings → Secrets.
+      </p>
+    </div>
+
+    <!-- Available endpoints -->
+    <div class="cicd-card">
+      <h3>📡 API Endpoints</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/api/run</span></div>
+          <p class="cicd-note">Start a run from the UI. Body: <code>{ environment, module, headed, scNumber }</code></p>
+        </div>
+        <div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/api/trigger</span></div>
+          <p class="cicd-note">CI/CD inbound trigger. Requires <code>x-api-key</code> header (if <code>API_KEY</code> is set in .env).</p>
+        </div>
+        <div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/runs?env=&module=&status=&limit=&offset=</span></div>
+          <p class="cicd-note">List runs with optional filters. Returns <code>{ runs, total, limit, offset }</code>.</p>
+        </div>
+        <div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/runs/:runId</span></div>
+          <p class="cicd-note">Full run details including log lines.</p>
+        </div>
+        <div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/stats</span></div>
+          <p class="cicd-note">Aggregate stats, 30-day trend, per-module breakdown.</p>
+        </div>
+        <div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/queue</span></div>
+          <p class="cicd-note">Current queue status — active and pending runs.</p>
+        </div>
+        <div>
+          <div class="endpoint-row"><span class="method-badge method-del">DEL</span><span class="endpoint-path">/api/queue/:runId</span></div>
+          <p class="cicd-note">Cancel a queued (not yet started) run.</p>
+        </div>
+        <div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/health</span></div>
+          <p class="cicd-note">Server health — DB connection, queue status, env readiness.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outbound notifications setup -->
+    <div class="cicd-card">
+      <h3>🔔 Notification Setup (.env)</h3>
+      <div class="code-block" style="position:relative">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+# Slack — paste your Incoming Webhook URL
+SLACK_WEBHOOK_URL=https://hooks.slack.com/services/xxx
+
+# Email — SMTP settings
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=you@gmail.com
+SMTP_PASS=your-app-password
+NOTIFY_EMAIL_TO=team@company.com
+
+# Outbound webhook — receives run results
+WEBHOOK_URL=https://yourci.example.com/hooks/qa
+
+# Inbound trigger protection
+API_KEY=your-secret-key</div>
+      <p class="cicd-note" style="margin-top:12px">
+        Copy <code>.env.example</code> → <code>.env</code> and fill in any channels you want.
+        Channels without values are silently skipped — all are optional.
+      </p>
+    </div>
+
+  </div>
+</div>
 </div>
 
 <!-- Footer -->
 <footer>
-  QA Test Automation Runner &nbsp;·&nbsp; mPower CIS &nbsp;·&nbsp; Playwright + Node.js &nbsp;·&nbsp; v1.0
+  QA Test Automation Runner &nbsp;·&nbsp; mPower CIS &nbsp;·&nbsp; Playwright + Node.js + PostgreSQL &nbsp;·&nbsp; v2.0 Enterprise
 </footer>
 
 <!-- Log Modal -->
@@ -471,48 +746,76 @@ footer{
 
 <script>
 // ─────────────────────────────────────────────────────────────────────────────
-// State
+// Module metadata (client-side copy for UI)
 // ─────────────────────────────────────────────────────────────────────────────
 const MODULE_META = {
-  'Complaint Registration (V1)': {
-    file:  'V1-complaint-registration.spec.ts',
-    desc:  'SC number search, Registration Form tabs, SLA display after Type+Nature, validation',
-    tests: 16
-  },
-  'Without SC Registration (V2)': {
-    file:  'V2-without-sc-registration.spec.ts',
-    desc:  'New complaint without SC — cascade dropdowns (District→Mandal→Village→Habitation), complaint number capture',
-    tests: 14
-  },
-  'Complaint Type Config': {
-    file:  'ComplaintTypConfig.spec.ts',
-    desc:  'CRUD operations — Create / Update / Delete / Search + full lifecycle (19 tests, 6 negative cases)',
-    tests: 19
-  },
-  'Status Workflow Config': {
-    file:  'StatusWorkflow.spec.ts',
-    desc:  'CRUD operations — Create / Update / Delete / Search + full lifecycle (15 tests, 4 negative cases)',
-    tests: 15
-  },
+  'Complaint Registration (V1)':   { file: 'V1-complaint-registration.spec.ts', desc: 'SC number search, Registration Form tabs, SLA display, negative validation', tests: 16 },
+  'Without SC Registration (V2)':  { file: 'V2-without-sc-registration.spec.ts', desc: 'New complaint without SC — cascade dropdowns (District→Mandal→Village→Habitation)', tests: 14 },
+  'Complaint Type Config':         { file: 'ComplaintTypConfig.spec.ts', desc: 'CRUD — Create / Update / Delete / Search + full lifecycle (19 tests, 6 negative)', tests: 19 },
+  'Status Workflow Config':        { file: 'StatusWorkflow.spec.ts', desc: 'CRUD — Create / Update / Delete / Search + full lifecycle (15 tests, 4 negative)', tests: 15 },
 };
 
-let runs       = [];
-let currentRun = null;
-let elapsedTimer = null;
+// ─────────────────────────────────────────────────────────────────────────────
+// State
+// ─────────────────────────────────────────────────────────────────────────────
+let recentRuns    = [];
+let currentRunId  = null;
+let elapsedTimer  = null;
+
+// History tab state
+let histOffset   = 0;
+const HIST_LIMIT = 25;
+let histTotal    = 0;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Tab switching
+// ─────────────────────────────────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+
+  if (name === 'history')   loadHistory(0);
+  if (name === 'analytics') loadAnalytics();
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Clock
 // ─────────────────────────────────────────────────────────────────────────────
 function tickClock() {
-  const now = new Date();
   document.getElementById('liveClock').textContent =
-    now.toLocaleTimeString('en-IN', { hour12: false });
+    new Date().toLocaleTimeString('en-IN', { hour12: false });
 }
-setInterval(tickClock, 1000);
-tickClock();
+setInterval(tickClock, 1000); tickClock();
 
 // ─────────────────────────────────────────────────────────────────────────────
-// UI helpers
+// Formatters
+// ─────────────────────────────────────────────────────────────────────────────
+function fmtDate(iso) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12: false });
+}
+function fmtDur(secs) {
+  if (!secs && secs !== 0) return '—';
+  if (secs < 60) return `${secs}s`;
+  return `${Math.floor(secs/60)}m ${secs%60}s`;
+}
+function statusBadge(s) {
+  const map = { passed:'pass', failed:'fail', running:'running', error:'error' };
+  const icon = { passed:'✅', failed:'❌', running:'⏳', error:'⚠️' };
+  return `<span class="badge badge-${map[s]||'error'}">${icon[s]||'?'} ${s}</span>`;
+}
+function envBadge(e) {
+  return `<span class="badge badge-${(e||'').toLowerCase()}">${e}</span>`;
+}
+function triggeredBadge(t) {
+  if (t === 'webhook') return `<span class="badge badge-webhook">🔗 CI/CD</span>`;
+  return `<span class="badge badge-manual">👤 Manual</span>`;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UI: env/module change handlers
 // ─────────────────────────────────────────────────────────────────────────────
 function onEnvChange() {
   const val = document.getElementById('selEnv').value;
@@ -521,7 +824,6 @@ function onEnvChange() {
   badge.className = `env-badge env-${val.toLowerCase()}`;
   checkCanRun();
 }
-
 function onModuleChange() {
   const val  = document.getElementById('selModule').value;
   const info = document.getElementById('moduleInfo');
@@ -531,19 +833,21 @@ function onModuleChange() {
   } else {
     info.textContent = 'Select a module to see details.';
   }
-  // Show SC Number input only for V1 Complaint Registration module
-  const scGroup = document.getElementById('scNumberGroup');
-  scGroup.style.display = (val === 'Complaint Registration (V1)') ? 'block' : 'none';
+  document.getElementById('scNumberGroup').style.display =
+    val === 'Complaint Registration (V1)' ? 'block' : 'none';
   checkCanRun();
 }
-
 function checkCanRun() {
-  const btn = document.getElementById('btnRun');
   const env = document.getElementById('selEnv').value;
   const mod = document.getElementById('selModule').value;
-  btn.disabled = !(env && mod) || currentRun !== null;
+  const ok  = !!(env && mod);
+  document.getElementById('btnRun').disabled = !ok;
+  document.getElementById('btnAll').disabled = !document.getElementById('selEnv').value;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Toast
+// ─────────────────────────────────────────────────────────────────────────────
 function showToast(msg, type = 'info') {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -551,21 +855,33 @@ function showToast(msg, type = 'info') {
   setTimeout(() => t.className = 'toast', 3500);
 }
 
-function fmtDate(iso) {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  return d.toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12: false });
-}
+// ─────────────────────────────────────────────────────────────────────────────
+// Run All Modules
+// ─────────────────────────────────────────────────────────────────────────────
+async function runAllModules() {
+  const env    = document.getElementById('selEnv').value;
+  const headed = document.getElementById('selHeaded').value;
+  if (!env) { showToast('Select an environment first', 'error'); return; }
 
-function fmtDur(secs) {
-  if (!secs && secs !== 0) return '—';
-  if (secs < 60) return `${secs}s`;
-  const m = Math.floor(secs / 60), s = secs % 60;
-  return `${m}m ${s}s`;
+  const modules = Object.keys(MODULE_META);
+  let queued = 0;
+  for (const mod of modules) {
+    try {
+      const res = await fetch('/api/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ environment: env, module: mod, headed }),
+      });
+      if (res.ok) queued++;
+    } catch { /* skip */ }
+  }
+  showToast(`⚡ ${queued} modules queued for parallel execution`, 'success');
+  refreshRecentRuns();
+  pollQueue();
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Start a run
+// Start a single run
 // ─────────────────────────────────────────────────────────────────────────────
 async function startRun() {
   const env      = document.getElementById('selEnv').value;
@@ -575,13 +891,34 @@ async function startRun() {
 
   if (!env || !module) { showToast('Please select Environment and Module', 'error'); return; }
 
-  const runId = Date.now().toString(36).toUpperCase();
-
-  // Update UI
   const btn = document.getElementById('btnRun');
   btn.classList.add('running');
   btn.disabled = true;
-  document.getElementById('btnLabel').textContent = 'Running…';
+  document.getElementById('btnLabel').textContent = 'Starting…';
+  document.getElementById('btnAll').disabled = true;
+
+  let res, serverData;
+  try {
+    res = await fetch('/api/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ environment: env, module, headed, scNumber }),
+    });
+    serverData = await res.json();
+  } catch (err) {
+    resetRunButton();
+    showToast('Server unreachable. Is server.js running?', 'error');
+    return;
+  }
+
+  if (!res.ok) {
+    resetRunButton();
+    showToast(serverData.error || 'Failed to start run', 'error');
+    return;
+  }
+
+  const runId = serverData.runId;
+  currentRunId = runId;
 
   // Show terminal
   const terminal = document.getElementById('terminalPanel');
@@ -590,83 +927,49 @@ async function startRun() {
   body.innerHTML = '';
   document.getElementById('termTitle').textContent = `${env} / ${module} [${runId}]`;
   document.getElementById('termStatus').className = 'term-status running';
-  document.getElementById('termStatus').textContent = 'RUNNING';
+  document.getElementById('termStatus').textContent = serverData.queued ? 'QUEUED' : 'RUNNING';
   document.getElementById('progressFill').style.width = '5%';
-  document.getElementById('progressLabel').textContent = 'Starting…';
+  document.getElementById('progressLabel').textContent = serverData.queued ? `Queued at position ${serverData.queuePos}…` : 'Starting…';
 
   appendTermLine(`$ npx playwright test ${MODULE_META[module]?.file || module}${headed === 'Yes' ? ' --headed' : ''}`, 'cmd');
-  appendTermLine(`Environment: ${env}  |  Mode: ${headed === 'Yes' ? 'Headed' : 'Headless'}`, 'info');
+  appendTermLine(`Environment: ${env}  |  Mode: ${headed === 'Yes' ? 'Headed' : 'Headless'}${serverData.queued ? `  |  Queue position: ${serverData.queuePos}` : ''}`, 'info');
   appendTermLine('─'.repeat(60), 'info');
 
-  // Elapsed timer
   let elapsed = 0;
   elapsedTimer = setInterval(() => {
     elapsed++;
     document.getElementById('elapsedLabel').textContent = `${elapsed}s`;
-    // Fake progress until complete
     const fill = Math.min(5 + elapsed * 1.5, 85);
     document.getElementById('progressFill').style.width = `${fill}%`;
   }, 1000);
 
-  // Add optimistic row to table
-  currentRun = { runId, environment: env, module, headed: headed === 'Yes', startTime: new Date().toISOString(), status: 'running', passed: 0, failed: 0, total: 0, duration: 0 };
-  runs.unshift(currentRun);
-  renderTable();
+  // Add optimistic row
+  const optRow = { run_id: runId, environment: env, module, headed: headed === 'Yes', started_at: new Date().toISOString(), status: 'running', passed: 0, failed: 0, total: 0, duration: 0, triggered_by: 'manual' };
+  recentRuns.unshift(optRow);
+  renderRecentTable();
 
-  // POST to server
-  let res;
-  try {
-    res = await fetch('/api/run', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ environment: env, module, headed, runId, scNumber }),
-    });
-  } catch (err) {
-    finishRun('error', 0, 0, 0, 0, 0);
-    showToast('Server unreachable. Is server.js running?', 'error');
-    appendTermLine(`\n❌ Cannot connect to server: ${err.message}`, 'stderr');
-    return;
-  }
-
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ error: 'Unknown error' }));
-    finishRun('error', 0, 0, 0, 0, 0);
-    showToast(err.error || 'Failed to start run', 'error');
-    appendTermLine(`\n❌ ${err.error}`, 'stderr');
-    return;
-  }
-
-  // Read server response — use the SERVER's runId (not the client-generated one)
-  const serverData = await res.json().catch(() => ({}));
-  const serverRunId = serverData.runId || runId;
-
-  // Sync currentRun and table row to the server's runId
-  if (currentRun) {
-    currentRun.runId = serverRunId;
-    runs[0].runId    = serverRunId;
-    renderTable();
-  }
-
-  // Open SSE stream using the server's runId
-  const es = new EventSource(`/api/stream/${serverRunId}`);
-
+  // SSE
+  const es = new EventSource(`/api/stream/${runId}`);
   es.addEventListener('output', e => {
     const { type, text } = JSON.parse(e.data);
     appendTermLine(text, type === 'stderr' ? 'stderr' : detectLineType(text));
   });
-
   es.addEventListener('complete', e => {
     es.close();
     const data = JSON.parse(e.data);
-    finishRun(data.status, data.passed, data.failed, data.skipped, data.total, data.duration);
+    finishRun(runId, data);
   });
-
   es.onerror = () => {
     es.close();
-    if (currentRun && currentRun.status === 'running') {
-      finishRun('error', 0, 0, 0, 0, 0);
-    }
+    if (currentRunId === runId) finishRun(runId, { status: 'error' });
   };
+}
+
+function resetRunButton() {
+  const btn = document.getElementById('btnRun');
+  btn.classList.remove('running');
+  document.getElementById('btnLabel').textContent = 'Run Tests';
+  checkCanRun();
 }
 
 function detectLineType(text) {
@@ -676,7 +979,7 @@ function detectLineType(text) {
 }
 
 function appendTermLine(text, type = 'stdout') {
-  const body = document.getElementById('terminalBody');
+  const body  = document.getElementById('terminalBody');
   const lines = text.split('\n');
   lines.forEach(line => {
     if (!line && lines.length > 1) return;
@@ -688,15 +991,17 @@ function appendTermLine(text, type = 'stdout') {
   body.scrollTop = body.scrollHeight;
 }
 
-function finishRun(status, passed, failed, skipped, total, duration) {
+function finishRun(runId, data) {
   clearInterval(elapsedTimer);
+  currentRunId = null;
 
-  // Terminal status
+  const { status = 'error', passed = 0, failed = 0, skipped = 0, total = 0, duration = 0 } = data;
+
   document.getElementById('progressFill').style.width = '100%';
   document.getElementById('termStatus').className = `term-status ${status}`;
   document.getElementById('termStatus').textContent = status.toUpperCase();
   document.getElementById('progressLabel').textContent =
-    status === 'passed' ? `✅ All tests passed` : status === 'failed' ? `❌ Some tests failed` : `⚠ Error`;
+    status === 'passed' ? '✅ All tests passed' : status === 'failed' ? '❌ Some tests failed' : '⚠ Error';
 
   appendTermLine('─'.repeat(60), 'info');
   if (total > 0) {
@@ -704,114 +1009,276 @@ function finishRun(status, passed, failed, skipped, total, duration) {
     appendTermLine(`  Duration: ${fmtDur(duration)}\n`, 'info');
   }
 
-  // Update run record
-  if (currentRun) {
-    currentRun.status   = status;
-    currentRun.passed   = passed;
-    currentRun.failed   = failed;
-    currentRun.skipped  = skipped;
-    currentRun.total    = total;
-    currentRun.duration = duration;
-    currentRun.endTime  = new Date().toISOString();
-  }
+  // Update row in recentRuns
+  const row = recentRuns.find(r => r.run_id === runId);
+  if (row) Object.assign(row, { status, passed, failed, skipped, total, duration, finished_at: new Date().toISOString() });
 
-  currentRun = null;
-
-  // Reset button
-  const btn = document.getElementById('btnRun');
-  btn.classList.remove('running');
-  document.getElementById('btnLabel').textContent = 'Run Tests';
-  checkCanRun();
-
-  renderTable();
-  updateStats();
+  resetRunButton();
+  renderRecentTable();
+  updateDashboardStats();
+  refreshRecentRuns(); // fetch fresh from DB
 
   const msg = status === 'passed'
     ? `✅ Tests passed — ${passed}/${total}`
-    : status === 'failed'
-    ? `❌ ${failed} test(s) failed — ${passed}/${total} passed`
+    : status === 'failed' ? `❌ ${failed} test(s) failed — ${passed}/${total} passed`
     : '⚠ Run completed with errors';
   showToast(msg, status === 'passed' ? 'success' : 'error');
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Table rendering
+// Recent Runs (dashboard table — last 20 from DB)
 // ─────────────────────────────────────────────────────────────────────────────
-function renderTable() {
-  const tbody = document.getElementById('runsBody');
-  document.getElementById('resultsCount').textContent = `${runs.length} run${runs.length !== 1 ? 's' : ''}`;
+async function refreshRecentRuns() {
+  try {
+    const res  = await fetch('/api/runs?limit=20');
+    const data = await res.json();
+    if (data.runs) {
+      // Merge with any optimistic rows that are still running
+      const active = recentRuns.filter(r => r.status === 'running' && !data.runs.find(d => d.run_id === r.run_id));
+      recentRuns = [...active, ...data.runs];
+      renderRecentTable();
+      updateDashboardStats();
+    }
+  } catch { /* server not running */ }
+}
 
-  if (runs.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="11"><div class="empty-state"><div class="icon">🧪</div>No test runs yet. Configure and hit <b>Run Tests</b> to begin.</div></td></tr>`;
+function renderRecentTable() {
+  const tbody = document.getElementById('runsBody');
+  document.getElementById('resultsCount').textContent = `${recentRuns.length} run${recentRuns.length !== 1 ? 's' : ''}`;
+
+  if (recentRuns.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="12"><div class="empty-state"><div class="icon">🧪</div>No test runs yet. Configure and hit <b>Run Tests</b> to begin.</div></td></tr>`;
     return;
   }
 
-  tbody.innerHTML = runs.map(r => {
-    const envCls  = `badge badge-${r.environment.toLowerCase()}`;
-    const stCls   = r.status === 'running' ? 'badge badge-running' : r.status === 'passed' ? 'badge badge-pass' : r.status === 'failed' ? 'badge badge-fail' : 'badge badge-error';
-    const headCls = r.headed ? 'badge badge-headed-yes' : 'badge badge-headed-no';
-    const stIcon  = r.status === 'running' ? '⏳' : r.status === 'passed' ? '✅' : r.status === 'failed' ? '❌' : '⚠️';
-
-    return `<tr>
-      <td style="font-family:monospace;font-size:11px;color:var(--subtext)">${r.runId}</td>
-      <td style="white-space:nowrap;font-size:11px">${fmtDate(r.startTime)}</td>
-      <td><span class="${envCls}">${r.environment}</span></td>
-      <td style="font-size:12px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.module}</td>
-      <td><span class="${headCls}">${r.headed ? 'Headed' : 'Headless'}</span></td>
-      <td><span class="${stCls}">${stIcon} ${r.status}</span></td>
-      <td class="tc-pass">${r.passed || (r.status === 'running' ? '—' : 0)}</td>
-      <td class="tc-fail">${r.failed || (r.status === 'running' ? '—' : 0)}</td>
-      <td style="color:var(--subtext)">${r.total || (r.status === 'running' ? '—' : 0)}</td>
-      <td style="color:var(--subtext)">${r.status === 'running' ? '<span id="liveElapsed" style="color:#fbbf24">…</span>' : fmtDur(r.duration)}</td>
-      <td><button class="btn-log" onclick="viewLog('${r.runId}')">View</button></td>
-    </tr>`;
-  }).join('');
+  tbody.innerHTML = recentRuns.map(r => `<tr>
+    <td style="font-family:monospace;font-size:11px;color:var(--subtext)">${r.run_id}</td>
+    <td style="white-space:nowrap;font-size:11px">${fmtDate(r.started_at)}</td>
+    <td>${envBadge(r.environment)}</td>
+    <td style="font-size:12px;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.module}</td>
+    <td><span class="${r.headed ? 'badge badge-headed-yes' : 'badge badge-headed-no'}">${r.headed ? 'Headed' : 'Headless'}</span></td>
+    <td>${triggeredBadge(r.triggered_by)}</td>
+    <td>${statusBadge(r.status)}</td>
+    <td class="tc-pass">${r.status === 'running' ? '—' : (r.passed ?? 0)}</td>
+    <td class="tc-fail">${r.status === 'running' ? '—' : (r.failed ?? 0)}</td>
+    <td style="color:var(--subtext)">${r.status === 'running' ? '—' : (r.total ?? 0)}</td>
+    <td style="color:var(--subtext)">${r.status === 'running' ? '<span style="color:#fbbf24">…</span>' : fmtDur(r.duration)}</td>
+    <td><button class="btn-log" onclick="viewLog('${r.run_id}')">View</button></td>
+  </tr>`).join('');
 }
 
-function updateStats() {
-  const completed = runs.filter(r => r.status !== 'running');
-  document.getElementById('statTotal').textContent = runs.length;
-  document.getElementById('statLastRun').textContent = runs.length > 0 ? `Last: ${fmtDate(runs[0].startTime).split(',')[0]}` : 'No runs yet';
-
+function updateDashboardStats() {
+  const completed = recentRuns.filter(r => r.status !== 'running');
+  document.getElementById('statTotal').textContent = recentRuns.length;
+  document.getElementById('statLastRun').textContent = recentRuns.length > 0 ? `Last: ${fmtDate(recentRuns[0].started_at).split(',')[0]}` : 'No runs yet';
   if (completed.length > 0) {
     const passed = completed.filter(r => r.status === 'passed').length;
     const rate   = Math.round((passed / completed.length) * 100);
     document.getElementById('statPassRate').textContent = `${rate}%`;
     document.getElementById('statPassRateSub').textContent = `${passed}/${completed.length} runs passed`;
-
-    const last = runs[0];
+    const last = recentRuns[0];
     document.getElementById('statLastStatus').textContent = last.status === 'passed' ? '✅' : last.status === 'failed' ? '❌' : last.status;
-    document.getElementById('statLastModule').textContent = last.module.split(' ').slice(0, 2).join(' ');
-
+    document.getElementById('statLastModule').textContent = last.module.split(' ').slice(0, 3).join(' ');
     const avgDur = Math.round(completed.reduce((s, r) => s + (r.duration || 0), 0) / completed.length);
     document.getElementById('statAvgDur').textContent = fmtDur(avgDur);
   }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Queue status polling
+// ─────────────────────────────────────────────────────────────────────────────
+async function pollQueue() {
+  try {
+    const res  = await fetch('/api/queue');
+    const data = await res.json();
+    renderQueueBar(data);
+  } catch {}
+}
+
+function renderQueueBar(q) {
+  const el = document.getElementById('queueSlots');
+  const all = [...q.active, ...q.queued];
+  if (all.length === 0) {
+    el.innerHTML = '<span class="queue-empty">Idle — no active runs</span>';
+    return;
+  }
+
+  el.innerHTML = [
+    ...q.active.map(a =>
+      `<div class="queue-slot active-slot"><div class="slot-dot running"></div><span>${a.runId}</span><span style="color:var(--orange);font-size:10px">RUNNING</span></div>`),
+    ...q.queued.map(p =>
+      `<div class="queue-slot pending-slot"><div class="slot-dot pending"></div><span>${p.runId}</span><span style="color:var(--subtext);font-size:10px">QUEUED</span></div>`),
+    `<span style="font-size:11px;color:var(--subtext);margin-left:4px">${q.activeCount}/${q.maxConcurrent} workers</span>`,
+  ].join('');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// History tab
+// ─────────────────────────────────────────────────────────────────────────────
+async function loadHistory(offset) {
+  if (offset !== undefined) histOffset = offset;
+  const env    = document.getElementById('hFilterEnv').value;
+  const module = document.getElementById('hFilterModule').value;
+  const status = document.getElementById('hFilterStatus').value;
+
+  const params = new URLSearchParams({ limit: HIST_LIMIT, offset: histOffset });
+  if (env)    params.set('env', env);
+  if (module) params.set('module', module);
+  if (status) params.set('status', status);
+
+  const tbody = document.getElementById('historyBody');
+  tbody.innerHTML = `<tr><td colspan="11"><div class="empty-state"><div class="icon" style="font-size:20px">⏳</div>Loading…</div></td></tr>`;
+
+  try {
+    const res  = await fetch(`/api/runs?${params}`);
+    const data = await res.json();
+    histTotal  = data.total || 0;
+    renderHistoryTable(data.runs || []);
+    renderHistoryPagination();
+    document.getElementById('historyCount').textContent = `${histTotal} run${histTotal !== 1 ? 's' : ''}`;
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="11"><div class="empty-state"><div class="icon">⚠️</div>Failed to load history — is the server running?</div></td></tr>`;
+  }
+}
+
+function renderHistoryTable(runs) {
+  const tbody = document.getElementById('historyBody');
+  if (runs.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="11"><div class="empty-state"><div class="icon">🔍</div>No runs match the selected filters.</div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = runs.map(r => `<tr>
+    <td style="font-family:monospace;font-size:11px;color:var(--subtext)">${r.run_id}</td>
+    <td style="white-space:nowrap;font-size:11px">${fmtDate(r.started_at)}</td>
+    <td>${envBadge(r.environment)}</td>
+    <td style="font-size:12px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${r.module}">${r.module}</td>
+    <td>${triggeredBadge(r.triggered_by)}</td>
+    <td>${statusBadge(r.status)}</td>
+    <td class="tc-pass">${r.passed ?? 0}</td>
+    <td class="tc-fail">${r.failed ?? 0}</td>
+    <td style="color:var(--subtext)">${r.total ?? 0}</td>
+    <td style="color:var(--subtext)">${fmtDur(r.duration)}</td>
+    <td><button class="btn-log" onclick="viewLog('${r.run_id}')">View</button></td>
+  </tr>`).join('');
+}
+
+function renderHistoryPagination() {
+  const pg = document.getElementById('historyPagination');
+  if (histTotal <= HIST_LIMIT) { pg.style.display = 'none'; return; }
+  pg.style.display = 'flex';
+  const page      = Math.floor(histOffset / HIST_LIMIT) + 1;
+  const totalPages = Math.ceil(histTotal / HIST_LIMIT);
+  document.getElementById('histPageInfo').textContent = `Page ${page} of ${totalPages}`;
+  document.getElementById('histPrevBtn').disabled = histOffset === 0;
+  document.getElementById('histNextBtn').disabled = histOffset + HIST_LIMIT >= histTotal;
+}
+
+function historyPage(dir) {
+  histOffset = Math.max(0, histOffset + dir * HIST_LIMIT);
+  loadHistory();
+}
+
+function resetFilters() {
+  document.getElementById('hFilterEnv').value    = '';
+  document.getElementById('hFilterModule').value = '';
+  document.getElementById('hFilterStatus').value = '';
+  loadHistory(0);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Analytics tab
+// ─────────────────────────────────────────────────────────────────────────────
+async function loadAnalytics() {
+  try {
+    const res  = await fetch('/api/stats');
+    const data = await res.json();
+    renderTrend(data.trend || []);
+    renderModuleStats(data.moduleStats || []);
+    renderAnalyticsSummary(data.stats || {});
+  } catch {
+    document.getElementById('trendBars').innerHTML = '<div class="queue-empty">Failed to load stats</div>';
+  }
+}
+
+function renderTrend(trend) {
+  const el = document.getElementById('trendBars');
+  if (!trend.length) { el.innerHTML = '<div class="queue-empty" style="align-self:center;margin:auto">No data yet</div>'; return; }
+
+  const maxTotal = Math.max(...trend.map(d => parseInt(d.total) || 0), 1);
+  el.innerHTML = trend.map(d => {
+    const p = parseInt(d.passed) || 0;
+    const f = parseInt(d.failed) || 0;
+    const t = parseInt(d.total)  || 0;
+    const hPass = Math.round((p / maxTotal) * 64);
+    const hFail = Math.round((f / maxTotal) * 64);
+    const day   = new Date(d.day).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+    return `<div class="trend-bar-wrap" title="${day}: ${p} passed, ${f} failed">
+      <div class="trend-bar-stack">
+        <div class="trend-bar-pass" style="height:${hPass}px"></div>
+        <div class="trend-bar-fail" style="height:${hFail}px"></div>
+      </div>
+      <div class="trend-bar-label">${day}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderModuleStats(stats) {
+  const el = document.getElementById('moduleStatsGrid');
+  if (!stats.length) { el.innerHTML = '<div class="queue-empty">No data yet</div>'; return; }
+
+  el.innerHTML = stats.map(s => {
+    const rate  = parseInt(s.pass_rate) || 0;
+    const color = rate >= 80 ? 'var(--green)' : rate >= 50 ? 'var(--orange)' : 'var(--red)';
+    return `<div class="module-stat-card">
+      <div class="ms-name" title="${s.module}">${s.module}</div>
+      <div class="ms-rate-bar"><div class="ms-rate-fill" style="width:${rate}%;background:${color}"></div></div>
+      <div class="ms-meta">
+        <span style="color:${color};font-weight:700">${rate}% pass</span>
+        <span>${s.total_runs} runs · avg ${fmtDur(parseInt(s.avg_duration))}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAnalyticsSummary(s) {
+  const total  = parseInt(s.total_runs)  || 0;
+  const passed = parseInt(s.passed_runs) || 0;
+  const failed = parseInt(s.failed_runs) || 0;
+  const rate   = total ? Math.round((passed / total) * 100) : 0;
+  document.getElementById('aTotal').textContent   = total;
+  document.getElementById('aPassRate').textContent = `${rate}%`;
+  document.getElementById('aFailed').textContent  = failed;
+  document.getElementById('aAvgDur').textContent  = fmtDur(parseInt(s.avg_duration));
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Log modal
 // ─────────────────────────────────────────────────────────────────────────────
 async function viewLog(runId) {
-  const run = runs.find(r => r.runId === runId);
-  if (!run) return;
+  document.getElementById('modalTitle').textContent = `Log — ${runId}`;
+  document.getElementById('modalBody').textContent  = 'Loading…';
+  document.getElementById('logModal').classList.add('open');
 
-  document.getElementById('modalTitle').textContent = `Log — ${run.module} | ${run.environment} | ${fmtDate(run.startTime)}`;
-
-  let body = `Run ID   : ${run.runId}\nModule   : ${run.module}\nEnv      : ${run.environment}\nStatus   : ${run.status}\nPassed   : ${run.passed}  Failed : ${run.failed}  Total : ${run.total}\nDuration : ${fmtDur(run.duration)}\n${'─'.repeat(60)}\n`;
-
-  // Fetch full output from server
   try {
     const res  = await fetch(`/api/runs/${runId}`);
     const data = await res.json();
-    if (data.outputLines) {
-      body += data.outputLines.map(l => l.text).join('');
-    }
+    const head = [
+      `Run ID   : ${data.run_id}`,
+      `Module   : ${data.module}`,
+      `Env      : ${data.environment}`,
+      `Status   : ${data.status}`,
+      `Passed   : ${data.passed}  Failed : ${data.failed}  Total : ${data.total}`,
+      `Duration : ${fmtDur(data.duration)}`,
+      `Started  : ${fmtDate(data.started_at)}`,
+      '─'.repeat(60),
+      '',
+    ].join('\n');
+    const body = (data.outputLines || []).map(l => l.text).join('');
+    document.getElementById('modalTitle').textContent = `Log — ${data.module} | ${data.environment} | ${fmtDate(data.started_at)}`;
+    document.getElementById('modalBody').textContent  = head + body;
   } catch {
-    body += '(Could not fetch log from server — server may not be running)';
+    document.getElementById('modalBody').textContent = '(Could not fetch log — server may not be running)';
   }
-
-  document.getElementById('modalBody').textContent = body;
-  document.getElementById('logModal').classList.add('open');
 }
 
 function closeModal(e) {
@@ -819,27 +1286,39 @@ function closeModal(e) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Poll server for history on load
+// CI/CD copy buttons
 // ─────────────────────────────────────────────────────────────────────────────
-async function loadHistory() {
-  try {
-    const res  = await fetch('/api/runs');
-    const data = await res.json();
-    if (data.length > 0) {
-      runs = data;
-      renderTable();
-      updateStats();
-    }
-  } catch { /* server not running — that's fine, show empty state */ }
+function copyCode(btn) {
+  const block = btn.closest('.code-block');
+  const text  = block.childNodes[block.childNodes.length - 1].textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
 }
 
-// Poll every 5s to catch runs started from elsewhere
+// ─────────────────────────────────────────────────────────────────────────────
+// Polling
+// ─────────────────────────────────────────────────────────────────────────────
+// Poll queue status every 2s when on dashboard
+setInterval(() => {
+  if (document.getElementById('tab-dashboard').classList.contains('active')) {
+    pollQueue();
+  }
+}, 2000);
+
+// Refresh recent runs every 5s (catches runs started from CI)
 setInterval(async () => {
-  if (currentRun) return; // don't interfere during active run
-  await loadHistory();
+  if (!currentRunId && document.getElementById('tab-dashboard').classList.contains('active')) {
+    await refreshRecentRuns();
+  }
 }, 5000);
 
-loadHistory();
+// ─────────────────────────────────────────────────────────────────────────────
+// Init
+// ─────────────────────────────────────────────────────────────────────────────
+refreshRecentRuns();
+pollQueue();
 </script>
 </body>
 </html>
